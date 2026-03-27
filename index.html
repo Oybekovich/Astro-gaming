@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiverse | Astro Gaming</title>
+    <meta name="description" content="Astro Gaming — The ultimate esports experience. Compete in tournaments, explore our shop, and join the community.">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              heading: ['Orbitron', 'sans-serif'],
+              body: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              'bg-main':    '#0b0c10',
+              'bg-surface': '#12141a',
+              'bg-light':   '#1c1f29',
+              'primary':    '#9d4edd',
+              'primary-glow': '#e0aaff',
+              'secondary':  '#00f0ff',
+              'accent':     '#ff0055',
+            },
+            animation: {
+              'grid-move': 'gridMove 20s linear infinite',
+              'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+              'float': 'float 6s ease-in-out infinite',
+            },
+            keyframes: {
+              gridMove: {
+                '0%':   { transform: 'perspective(500px) rotateX(60deg) translateY(0) scale(3)' },
+                '100%': { transform: 'perspective(500px) rotateX(60deg) translateY(30px) scale(3)' },
+              },
+              pulseGlow: {
+                '0%, 100%': { boxShadow: '0 0 20px rgba(157,78,221,0.3)' },
+                '50%':      { boxShadow: '0 0 40px rgba(157,78,221,0.7)' },
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%':      { transform: 'translateY(-10px)' },
+              },
+            },
+          }
+        }
+      }
+    </script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-bg-main text-white font-body overflow-x-hidden">
+
+    <!-- ===== HEADER ===== -->
+    <header id="header" class="fixed top-0 left-0 w-full z-50 border-b border-white/5 backdrop-blur-md bg-bg-main/85 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#hero" class="font-heading text-2xl font-black tracking-widest text-white uppercase select-none">
+                ASTRO<span class="text-primary">GAMING</span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav id="nav-links" class="hidden md:flex items-center gap-8">
+                <a href="#hero"         class="nav-link text-sm font-medium text-white/80 hover:text-white relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-secondary after:transition-all after:duration-300 hover:after:w-full">Home</a>
+                <a href="#about-us"     class="nav-link text-sm font-medium text-white/80 hover:text-white relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-secondary after:transition-all after:duration-300 hover:after:w-full">About Us</a>
+                <a href="#tournaments"  class="nav-link text-sm font-medium text-white/80 hover:text-white relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-secondary after:transition-all after:duration-300 hover:after:w-full">Tournaments</a>
+                <a href="#our-team"     class="nav-link text-sm font-medium text-white/80 hover:text-white relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-secondary after:transition-all after:duration-300 hover:after:w-full">Our Team</a>
+                <a href="#our-shop"     class="nav-link text-sm font-medium text-white/80 hover:text-white relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-secondary after:transition-all after:duration-300 hover:after:w-full">Shop</a>
+                <a href="#contact-us"   class="nav-link text-sm font-medium text-white/80 hover:text-white relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-secondary after:transition-all after:duration-300 hover:after:w-full">Contact</a>
+            </nav>
+
+            <!-- CTA Button + Mobile Toggle -->
+            <div class="flex items-center gap-4">
+                <a href="#tournaments" class="hidden md:inline-block btn-primary-style font-heading text-xs font-semibold uppercase tracking-wider px-5 py-2.5 rounded">
+                    Join Tournament
+                </a>
+                <button id="mobile-menu-btn" class="md:hidden text-white text-xl p-2" aria-label="Open menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Dropdown -->
+        <div id="mobile-nav" class="md:hidden overflow-hidden max-h-0 transition-all duration-400 bg-bg-main/95 border-t border-white/5">
+            <nav class="flex flex-col px-6 py-2">
+                <a href="#hero"        class="py-3 border-b border-white/5 text-sm text-white/80 hover:text-secondary transition-colors">Home</a>
+                <a href="#about-us"    class="py-3 border-b border-white/5 text-sm text-white/80 hover:text-secondary transition-colors">About Us</a>
+                <a href="#tournaments" class="py-3 border-b border-white/5 text-sm text-white/80 hover:text-secondary transition-colors">Tournaments</a>
+                <a href="#our-team"    class="py-3 border-b border-white/5 text-sm text-white/80 hover:text-secondary transition-colors">Our Team</a>
+                <a href="#our-shop"    class="py-3 border-b border-white/5 text-sm text-white/80 hover:text-secondary transition-colors">Shop</a>
+                <a href="#contact-us"  class="py-3 text-sm text-white/80 hover:text-secondary transition-colors">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background -->
+        <div class="absolute inset-0 z-0" style="background: radial-gradient(circle at center, #1a0f2e 0%, #0b0c10 70%);"></div>
+        <!-- Grid overlay -->
+        <div class="hero-grid absolute inset-0 z-0"></div>
+        <!-- Glow orbs -->
+        <div class="absolute top-1/3 left-1/4 w-96 h-96 rounded-full opacity-10 blur-3xl" style="background: #9d4edd;"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-64 h-64 rounded-full opacity-10 blur-3xl" style="background: #00f0ff;"></div>
+
+        <!-- Content -->
+        <div class="relative z-10 text-center px-6 fade-in">
+            <div class="inline-block px-4 py-1.5 mb-6 border border-primary/40 rounded-full text-xs font-heading text-primary-glow tracking-widest uppercase">
+                ⚡ Season 2026 is Live
+            </div>
+            <h1 class="font-heading font-black uppercase tracking-widest hero-title mb-6 leading-none"
+                style="font-size: clamp(3rem, 9vw, 7rem); background: linear-gradient(to right, #fff, #e0aaff); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                MULTIVERSE
+            </h1>
+            <p class="text-white/60 text-lg max-w-xl mx-auto mb-8 leading-relaxed">
+                Welcome to the ultimate gaming experience. Compete, win, and conquer the universe.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#tournaments" class="btn-glow-style font-heading text-sm font-semibold uppercase tracking-widest px-8 py-3.5 rounded">
+                    Join Tournament <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+                <a href="#about-us" class="btn-outline-style font-heading text-sm font-semibold uppercase tracking-widest px-8 py-3.5 rounded text-secondary">
+                    Learn More
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/30 text-xs">
+            <span>Scroll</span>
+            <div class="w-px h-12 bg-gradient-to-b from-white/30 to-transparent animate-bounce"></div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT US SECTION ===== -->
+    <section id="about-us" class="py-24 bg-bg-surface">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Header -->
+            <div class="text-center mb-16 fade-in">
+                <h2 class="font-heading font-bold text-4xl uppercase tracking-widest text-white mb-3">About Us</h2>
+                <div class="w-16 h-0.5 bg-primary mx-auto rounded-full" style="box-shadow: 0 0 10px #9d4edd;"></div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                <div class="stat-card fade-in p-8 text-center rounded-lg border border-white/5 bg-white/[0.02] hover:border-primary hover:shadow-lg transition-all duration-300 cursor-default group">
+                    <h3 class="font-heading text-4xl font-bold text-secondary mb-2 group-hover:scale-110 transition-transform duration-300">30+</h3>
+                    <p class="text-white/50 text-sm">Tournaments Played</p>
+                </div>
+                <div class="stat-card fade-in p-8 text-center rounded-lg border border-white/5 bg-white/[0.02] hover:border-primary hover:shadow-lg transition-all duration-300 cursor-default group" style="transition-delay:0.1s">
+                    <h3 class="font-heading text-4xl font-bold text-secondary mb-2 group-hover:scale-110 transition-transform duration-300">30+</h3>
+                    <p class="text-white/50 text-sm">Tournaments Won</p>
+                </div>
+                <div class="stat-card fade-in p-8 text-center rounded-lg border border-white/5 bg-white/[0.02] hover:border-primary hover:shadow-lg transition-all duration-300 cursor-default group" style="transition-delay:0.2s">
+                    <h3 class="font-heading text-4xl font-bold text-secondary mb-2 group-hover:scale-110 transition-transform duration-300">10+</h3>
+                    <p class="text-white/50 text-sm">Awards Won</p>
+                </div>
+                <div class="stat-card fade-in p-8 text-center rounded-lg border border-white/5 bg-white/[0.02] hover:border-primary hover:shadow-lg transition-all duration-300 cursor-default group" style="transition-delay:0.3s">
+                    <h3 class="font-heading text-4xl font-bold text-secondary mb-2 group-hover:scale-110 transition-transform duration-300">5+</h3>
+                    <p class="text-white/50 text-sm">Years of Domination</p>
+                </div>
+            </div>
+
+            <!-- Star Player Spotlight -->
+            <div class="fade-in relative rounded-2xl overflow-hidden p-8 md:p-12 border border-white/5"
+                 style="background: linear-gradient(135deg, rgba(28,31,41,0.8), rgba(11,12,16,0.9));">
+                <!-- BG glow -->
+                <div class="absolute -top-1/2 -left-1/2 w-full h-full rounded-full opacity-20 blur-3xl pointer-events-none" style="background: radial-gradient(circle, #9d4edd, transparent 60%);"></div>
+                <div class="relative z-10 max-w-3xl">
+                    <span class="inline-block px-3 py-1 text-xs font-heading text-primary-glow border border-primary/30 rounded-full mb-4 tracking-widest uppercase">⭐ Star Player Spotlight</span>
+                    <h3 class="font-heading text-2xl md:text-3xl font-bold text-primary-glow mb-4">SumaiL — EG Carry</h3>
+                    <p class="text-white/50 leading-relaxed mb-6">
+                        He is a professional esports gamer competing in Dota 2. As the carry and star player of Evil Geniuses, one of the most successful and popular teams in the world, he is renowned for his incredible mechanical skills, game sense, and versatility. He can play any hero and any role, often surprising opponents with unconventional picks and builds.
+                    </p>
+                    <a href="#" class="btn-outline-style inline-block font-heading text-xs font-semibold uppercase tracking-widest px-6 py-2.5 rounded text-secondary">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TOURNAMENTS SECTION ===== -->
+    <section id="tournaments" class="py-24 bg-bg-main">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Header -->
+            <div class="text-center mb-16 fade-in">
+                <h2 class="font-heading font-bold text-4xl uppercase tracking-widest text-white mb-3">Tournaments</h2>
+                <div class="w-16 h-0.5 bg-primary mx-auto rounded-full" style="box-shadow: 0 0 10px #9d4edd;"></div>
+            </div>
+
+            <!-- Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+
+                <!-- CS:GO Card -->
+                <div class="tournament-card fade-in relative bg-bg-surface rounded-xl p-6 border border-white/5 hover:-translate-y-2 hover:bg-bg-light hover:shadow-2xl transition-all duration-300 overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-full h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform duration-400 origin-left"></div>
+                    <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full mb-4 text-primary-glow bg-primary/15">CS:GO</span>
+                    <h4 class="font-heading text-base font-bold uppercase mb-4 text-white">CS:GO Global Gaming League</h4>
+                    <ul class="space-y-2 text-sm text-white/50 mb-6">
+                        <li class="flex items-center gap-2"><i class="far fa-calendar-alt text-secondary w-4"></i> 10 Sept 2023 / 14:00 IST</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-users text-secondary w-4"></i> Play mode: 5V5</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-desktop text-secondary w-4"></i> Platform: PC</li>
+                    </ul>
+                    <div class="flex justify-between items-center border-t border-white/5 pt-4">
+                        <span class="font-bold text-accent text-sm">Prize: $500</span>
+                        <a href="#" class="btn-primary-style text-xs font-heading font-semibold uppercase px-4 py-2 rounded">Register</a>
+                    </div>
+                </div>
+
+                <!-- PUBG Card -->
+                <div class="tournament-card fade-in relative bg-bg-surface rounded-xl p-6 border border-white/5 hover:-translate-y-2 hover:bg-bg-light hover:shadow-2xl transition-all duration-300 overflow-hidden group" style="transition-delay:0.1s">
+                    <div class="absolute top-0 left-0 w-full h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform duration-400 origin-left"></div>
+                    <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full mb-4 text-primary-glow bg-primary/15">PUBG</span>
+                    <h4 class="font-heading text-base font-bold uppercase mb-4 text-white">PUBG Esports Championship</h4>
+                    <ul class="space-y-2 text-sm text-white/50 mb-6">
+                        <li class="flex items-center gap-2"><i class="far fa-calendar-alt text-secondary w-4"></i> 15 Sept 2023 / 20:00 IST</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-user text-secondary w-4"></i> Play mode: 1V1</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-mobile-alt text-secondary w-4"></i> Platform: Mobile</li>
+                    </ul>
+                    <div class="flex justify-between items-center border-t border-white/5 pt-4">
+                        <span class="font-bold text-accent text-sm">Prize: $600</span>
+                        <a href="#" class="btn-primary-style text-xs font-heading font-semibold uppercase px-4 py-2 rounded">Register</a>
+                    </div>
+                </div>
+
+                <!-- Free Fire Card -->
+                <div class="tournament-card fade-in relative bg-bg-surface rounded-xl p-6 border border-white/5 hover:-translate-y-2 hover:bg-bg-light hover:shadow-2xl transition-all duration-300 overflow-hidden group" style="transition-delay:0.2s">
+                    <div class="absolute top-0 left-0 w-full h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform duration-400 origin-left"></div>
+                    <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full mb-4 text-primary-glow bg-primary/15">Free Fire</span>
+                    <h4 class="font-heading text-base font-bold uppercase mb-4 text-white">Free Fire Ultimate Challenge</h4>
+                    <ul class="space-y-2 text-sm text-white/50 mb-6">
+                        <li class="flex items-center gap-2"><i class="far fa-calendar-alt text-secondary w-4"></i> 20 Sept 2023 / 22:00 IST</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-users text-secondary w-4"></i> Play mode: 5V5</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-gamepad text-secondary w-4"></i> Platform: Any</li>
+                    </ul>
+                    <div class="flex justify-between items-center border-t border-white/5 pt-4">
+                        <span class="font-bold text-accent text-sm">Prize: $50</span>
+                        <a href="#" class="btn-primary-style text-xs font-heading font-semibold uppercase px-4 py-2 rounded">Register</a>
+                    </div>
+                </div>
+
+                <!-- CODM Card -->
+                <div class="tournament-card fade-in relative bg-bg-surface rounded-xl p-6 border border-white/5 hover:-translate-y-2 hover:bg-bg-light hover:shadow-2xl transition-all duration-300 overflow-hidden group" style="transition-delay:0.3s">
+                    <div class="absolute top-0 left-0 w-full h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform duration-400 origin-left"></div>
+                    <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full mb-4 text-primary-glow bg-primary/15">CODM</span>
+                    <h4 class="font-heading text-base font-bold uppercase mb-4 text-white">Call of Duty Mobile League</h4>
+                    <ul class="space-y-2 text-sm text-white/50 mb-6">
+                        <li class="flex items-center gap-2"><i class="far fa-calendar-alt text-secondary w-4"></i> 21 Sept 2023 / 20:00 IST</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-user text-secondary w-4"></i> Play mode: 1V1</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-mobile-alt text-secondary w-4"></i> Platform: Mobile</li>
+                    </ul>
+                    <div class="flex justify-between items-center border-t border-white/5 pt-4">
+                        <span class="font-bold text-accent text-sm">Prize: $200</span>
+                        <a href="#" class="btn-primary-style text-xs font-heading font-semibold uppercase px-4 py-2 rounded">Register</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-10">
+                <a href="#" class="btn-outline-style inline-block font-heading text-xs font-semibold uppercase tracking-widest px-8 py-3 rounded text-secondary fade-in">
+                    View All Tournaments
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== OUR TEAM SECTION ===== -->
+    <section id="our-team" class="py-24 bg-bg-surface">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="font-heading font-bold text-4xl uppercase tracking-widest text-white mb-3">Our Team</h2>
+                <div class="w-16 h-0.5 bg-primary mx-auto rounded-full" style="box-shadow: 0 0 10px #9d4edd;"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Member 1 -->
+                <div class="fade-in text-center group">
+                    <div class="relative mx-auto w-32 h-32 mb-4">
+                        <div class="w-32 h-32 rounded-full border-2 border-primary/30 group-hover:border-primary transition-all duration-300 flex items-center justify-center bg-bg-light"
+                             style="box-shadow: 0 0 20px rgba(157,78,221,0.1);">
+                            <i class="fas fa-user text-4xl text-white/30 group-hover:text-primary-glow transition-colors duration-300"></i>
+                        </div>
+                        <div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-green-400 border-2 border-bg-surface"></div>
+                    </div>
+                    <h4 class="font-heading text-base font-bold mb-1 text-white group-hover:text-primary-glow transition-colors">ShadowX</h4>
+                    <p class="text-secondary text-xs font-semibold uppercase tracking-widest mb-2">IGL / Strategist</p>
+                    <p class="text-white/40 text-xs">CS:GO · 5 years ranked</p>
+                </div>
+                <!-- Member 2 -->
+                <div class="fade-in text-center group" style="transition-delay:0.1s">
+                    <div class="relative mx-auto w-32 h-32 mb-4">
+                        <div class="w-32 h-32 rounded-full border-2 border-primary/30 group-hover:border-primary transition-all duration-300 flex items-center justify-center bg-bg-light">
+                            <i class="fas fa-user text-4xl text-white/30 group-hover:text-primary-glow transition-colors duration-300"></i>
+                        </div>
+                        <div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-green-400 border-2 border-bg-surface"></div>
+                    </div>
+                    <h4 class="font-heading text-base font-bold mb-1 text-white group-hover:text-primary-glow transition-colors">PhantomK</h4>
+                    <p class="text-secondary text-xs font-semibold uppercase tracking-widest mb-2">AWP Sniper</p>
+                    <p class="text-white/40 text-xs">CS:GO · 4 years ranked</p>
+                </div>
+                <!-- Member 3 -->
+                <div class="fade-in text-center group" style="transition-delay:0.2s">
+                    <div class="relative mx-auto w-32 h-32 mb-4">
+                        <div class="w-32 h-32 rounded-full border-2 border-primary/30 group-hover:border-primary transition-all duration-300 flex items-center justify-center bg-bg-light">
+                            <i class="fas fa-user text-4xl text-white/30 group-hover:text-primary-glow transition-colors duration-300"></i>
+                        </div>
+                        <div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-yellow-400 border-2 border-bg-surface"></div>
+                    </div>
+                    <h4 class="font-heading text-base font-bold mb-1 text-white group-hover:text-primary-glow transition-colors">VortexZ</h4>
+                    <p class="text-secondary text-xs font-semibold uppercase tracking-widest mb-2">Entry Fragger</p>
+                    <p class="text-white/40 text-xs">PUBG · 3 years ranked</p>
+                </div>
+                <!-- Member 4 -->
+                <div class="fade-in text-center group" style="transition-delay:0.3s">
+                    <div class="relative mx-auto w-32 h-32 mb-4">
+                        <div class="w-32 h-32 rounded-full border-2 border-primary/30 group-hover:border-primary transition-all duration-300 flex items-center justify-center bg-bg-light">
+                            <i class="fas fa-user text-4xl text-white/30 group-hover:text-primary-glow transition-colors duration-300"></i>
+                        </div>
+                        <div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-green-400 border-2 border-bg-surface"></div>
+                    </div>
+                    <h4 class="font-heading text-base font-bold mb-1 text-white group-hover:text-primary-glow transition-colors">NightOwl</h4>
+                    <p class="text-secondary text-xs font-semibold uppercase tracking-widest mb-2">Support / Healer</p>
+                    <p class="text-white/40 text-xs">Dota 2 · 6 years ranked</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SHOP SECTION ===== -->
+    <section id="our-shop" class="py-24 bg-bg-main">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Header -->
+            <div class="text-center mb-16 fade-in">
+                <h2 class="font-heading font-bold text-4xl uppercase tracking-widest text-white mb-3">Our Shop</h2>
+                <div class="w-16 h-0.5 bg-primary mx-auto rounded-full" style="box-shadow: 0 0 10px #9d4edd;"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+
+                <!-- Product 1 -->
+                <div class="fade-in relative bg-white/[0.02] border border-white/5 rounded-xl p-6 text-center hover:bg-white/[0.05] hover:border-white/10 transition-all duration-300 group">
+                    <span class="absolute top-4 right-4 text-xs font-bold px-2 py-1 rounded border border-secondary text-secondary bg-secondary/10">NEW</span>
+                    <div class="h-28 flex items-center justify-center mb-5 text-white/30 group-hover:text-primary-glow transition-colors duration-300 group-hover:scale-110 transform">
+                        <i class="fas fa-desktop text-6xl"></i>
+                    </div>
+                    <h4 class="font-heading text-sm font-bold uppercase mb-2">Ultimate Gaming PC</h4>
+                    <div class="text-xl font-bold text-secondary mb-4">$1,099</div>
+                    <a href="#" class="btn-primary-style block font-heading text-xs font-semibold uppercase tracking-wider px-4 py-2.5 rounded">Add to Cart</a>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="fade-in relative bg-white/[0.02] border border-white/5 rounded-xl p-6 text-center hover:bg-white/[0.05] hover:border-white/10 transition-all duration-300 group" style="transition-delay:0.1s">
+                    <span class="absolute top-4 right-4 text-xs font-bold px-2 py-1 rounded border border-accent text-accent bg-accent/10">Popular</span>
+                    <div class="h-28 flex items-center justify-center mb-5 text-white/30 group-hover:text-primary-glow transition-colors duration-300 group-hover:scale-110 transform">
+                        <i class="fas fa-gamepad text-6xl"></i>
+                    </div>
+                    <h4 class="font-heading text-sm font-bold uppercase mb-2">Xbox Gaming Controller</h4>
+                    <div class="text-xl font-bold text-secondary mb-4">$599</div>
+                    <a href="#" class="btn-primary-style block font-heading text-xs font-semibold uppercase tracking-wider px-4 py-2.5 rounded">Add to Cart</a>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="fade-in relative bg-white/[0.02] border border-white/5 rounded-xl p-6 text-center hover:bg-white/[0.05] hover:border-white/10 transition-all duration-300 group" style="transition-delay:0.2s">
+                    <span class="absolute top-4 right-4 text-xs font-bold px-2 py-1 rounded border border-secondary text-secondary bg-secondary/10">NEW</span>
+                    <div class="h-28 flex items-center justify-center mb-5 text-white/30 group-hover:text-primary-glow transition-colors duration-300 group-hover:scale-110 transform">
+                        <i class="fas fa-keyboard text-6xl"></i>
+                    </div>
+                    <h4 class="font-heading text-sm font-bold uppercase mb-2">Mechanical Gaming Keyboard</h4>
+                    <div class="text-xl font-bold text-secondary mb-4">$399</div>
+                    <a href="#" class="btn-primary-style block font-heading text-xs font-semibold uppercase tracking-wider px-4 py-2.5 rounded">Add to Cart</a>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="fade-in relative bg-white/[0.02] border border-white/5 rounded-xl p-6 text-center hover:bg-white/[0.05] hover:border-white/10 transition-all duration-300 group" style="transition-delay:0.3s">
+                    <span class="absolute top-4 right-4 text-xs font-bold px-2 py-1 rounded border border-accent text-accent bg-accent/10">Popular</span>
+                    <div class="h-28 flex items-center justify-center mb-5 text-white/30 group-hover:text-primary-glow transition-colors duration-300 group-hover:scale-110 transform">
+                        <i class="fas fa-headphones text-6xl"></i>
+                    </div>
+                    <h4 class="font-heading text-sm font-bold uppercase mb-2">Gaming Headphone</h4>
+                    <div class="text-xl font-bold text-secondary mb-4">$599</div>
+                    <a href="#" class="btn-primary-style block font-heading text-xs font-semibold uppercase tracking-wider px-4 py-2.5 rounded">Add to Cart</a>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-10">
+                <a href="#" class="btn-outline-style inline-block font-heading text-xs font-semibold uppercase tracking-widest px-8 py-3 rounded text-secondary fade-in">
+                    View All Products
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LATEST NEWS SECTION ===== -->
+    <section id="latest-news" class="py-24 bg-bg-surface">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Header -->
+            <div class="text-center mb-16 fade-in">
+                <h2 class="font-heading font-bold text-4xl uppercase tracking-widest text-white mb-3">Latest News</h2>
+                <div class="w-16 h-0.5 bg-primary mx-auto rounded-full" style="box-shadow: 0 0 10px #9d4edd;"></div>
+            </div>
+
+            <!-- News list -->
+            <div class="space-y-4 mb-12 fade-in">
+                <article class="news-item flex flex-col sm:flex-row sm:items-center gap-4 bg-bg-light rounded-xl p-5 border-l-4 border-transparent hover:border-primary hover:pl-7 transition-all duration-300 cursor-pointer">
+                    <div class="flex items-center gap-3 sm:w-48 shrink-0">
+                        <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-secondary/10 text-secondary border border-secondary/30">NEW</span>
+                        <span class="text-white/40 text-xs">Aug 25, 2023</span>
+                    </div>
+                    <h4 class="font-heading text-sm font-bold text-white hover:text-primary-glow transition-colors">
+                        <a href="#">Pro tips: How to improve your aim and reflexes in eSports</a>
+                    </h4>
+                </article>
+                <article class="news-item flex flex-col sm:flex-row sm:items-center gap-4 bg-bg-light rounded-xl p-5 border-l-4 border-transparent hover:border-primary hover:pl-7 transition-all duration-300 cursor-pointer">
+                    <div class="flex items-center gap-3 sm:w-48 shrink-0">
+                        <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-accent/10 text-accent border border-accent/30">Trending</span>
+                        <span class="text-white/40 text-xs">Aug 27, 2023</span>
+                    </div>
+                    <h4 class="font-heading text-sm font-bold text-white hover:text-primary-glow transition-colors">
+                        <a href="#">Top 10 eSports games to watch and play in 2023</a>
+                    </h4>
+                </article>
+                <article class="news-item flex flex-col sm:flex-row sm:items-center gap-4 bg-bg-light rounded-xl p-5 border-l-4 border-transparent hover:border-primary hover:pl-7 transition-all duration-300 cursor-pointer">
+                    <div class="flex items-center gap-3 sm:w-48 shrink-0">
+                        <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-primary/10 text-primary-glow border border-primary/30">Popular</span>
+                        <span class="text-white/40 text-xs">Aug 28, 2023</span>
+                    </div>
+                    <h4 class="font-heading text-sm font-bold text-white hover:text-primary-glow transition-colors">
+                        <a href="#">The life of a professional eSports gamer</a>
+                    </h4>
+                </article>
+                <article class="news-item flex flex-col sm:flex-row sm:items-center gap-4 bg-bg-light rounded-xl p-5 border-l-4 border-transparent hover:border-primary hover:pl-7 transition-all duration-300 cursor-pointer">
+                    <div class="flex items-center gap-3 sm:w-48 shrink-0">
+                        <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-white/10 text-white/50 border border-white/10">Sponsored</span>
+                        <span class="text-white/40 text-xs">Aug 27, 2023</span>
+                    </div>
+                    <h4 class="font-heading text-sm font-bold text-white hover:text-primary-glow transition-colors">
+                        <a href="#">The best gaming accessories and gadgets for every gamer</a>
+                    </h4>
+                </article>
+            </div>
+
+            <!-- Promo Banner -->
+            <div class="fade-in text-center rounded-2xl p-10 md:p-14" style="background: linear-gradient(90deg, #7b2cbf, #9d4edd); box-shadow: 0 10px 40px rgba(157,78,221,0.35);">
+                <h3 class="font-heading text-2xl md:text-3xl font-bold text-white mb-2">Level Up Your Gaming Experience</h3>
+                <p class="text-white/80 mb-6">Join Our Exclusive YouTube Channel Membership Today!</p>
+                <a href="#" class="btn-glow-style font-heading text-sm font-semibold uppercase tracking-widest px-8 py-3.5 rounded border border-white text-white">
+                    <i class="fab fa-youtube mr-2"></i> Subscribe Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER / CONTACT US ===== -->
+    <footer id="contact-us" class="bg-[#050608] border-t border-white/5 pt-16 pb-0">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+
+                <!-- Brand Column -->
+                <div>
+                    <a href="#" class="font-heading text-2xl font-black tracking-widest text-white uppercase mb-4 inline-block">ASTRO<span class="text-primary">GAMING</span></a>
+                    <p class="text-white/40 text-sm mb-4">Contact Us:</p>
+                    <ul class="space-y-3 text-white/50 text-sm">
+                        <li class="flex items-start gap-3"><i class="fas fa-map-marker-alt text-primary mt-0.5"></i> Chilanzar, Tashkent, Uzbekistan</li>
+                        <li class="flex items-start gap-3"><i class="fas fa-phone-alt text-primary mt-0.5"></i> +998976000617</li>
+                        <li class="flex items-start gap-3"><i class="fas fa-envelope text-primary mt-0.5"></i> alishersatimov07@gmail.com</li>
+                    </ul>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-heading text-sm font-bold uppercase tracking-widest mb-6">Quick Links</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#about-us"  class="text-white/50 hover:text-primary-glow hover:pl-1 transition-all duration-200">About Us</a></li>
+                        <li><a href="#"           class="text-white/50 hover:text-primary-glow hover:pl-1 transition-all duration-200">Sponsorships</a></li>
+                        <li><a href="#"           class="text-white/50 hover:text-primary-glow hover:pl-1 transition-all duration-200">Join Us</a></li>
+                        <li><a href="#"           class="text-white/50 hover:text-primary-glow hover:pl-1 transition-all duration-200">Terms &amp; Conditions</a></li>
+                        <li><a href="#"           class="text-white/50 hover:text-primary-glow hover:pl-1 transition-all duration-200">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter + Social -->
+                <div>
+                    <h4 class="font-heading text-sm font-bold uppercase tracking-widest mb-6">Newsletter Signup</h4>
+                    <form id="newsletter-form" class="flex mb-8">
+                        <input type="email" id="newsletter-email" placeholder="Enter your email" required
+                               class="flex-1 px-4 py-3 bg-white/5 border border-white/10 rounded-l-md text-white text-sm outline-none focus:border-primary transition-colors placeholder-white/30">
+                        <button type="submit" class="btn-primary-style px-4 py-3 rounded-r-md">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+
+                    <h4 class="font-heading text-sm font-bold uppercase tracking-widest mb-4">Follow Us</h4>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center bg-white/5 text-white/50 hover:bg-primary hover:text-white transition-all duration-300 hover:-translate-y-1">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center bg-white/5 text-white/50 hover:bg-primary hover:text-white transition-all duration-300 hover:-translate-y-1">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center bg-white/5 text-white/50 hover:bg-primary hover:text-white transition-all duration-300 hover:-translate-y-1">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center bg-white/5 text-white/50 hover:bg-primary hover:text-white transition-all duration-300 hover:-translate-y-1">
+                            <i class="fab fa-twitch"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom bar -->
+            <div class="border-t border-white/5 py-6 text-center text-white/30 text-xs">
+                &copy; 2026 AlisherSatimov. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

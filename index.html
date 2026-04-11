@@ -144,7 +144,7 @@
         <div class="max-w-7xl mx-auto px-6">
             <!-- Header -->
             <div class="text-center mb-16 fade-in">
-                <h2 class="font-heading font-bold text-4xl uppercase tracking-widest text-white mb-3">About Us</h2>
+                <h2 class="font-heading font-bold uppercase tracking-widest text-white mb-3" style="font-size: clamp(2rem, 5vw, 3rem);">About Us</h2>
                 <div class="w-16 h-0.5 bg-primary mx-auto rounded-full" style="box-shadow: 0 0 10px #9d4edd;"></div>
             </div>
 
@@ -154,15 +154,15 @@
                     <h3 class="font-heading text-4xl font-bold text-secondary mb-2 group-hover:scale-110 transition-transform duration-300">30+</h3>
                     <p class="text-white/50 text-sm">Tournaments Played</p>
                 </div>
-                <div class="stat-card fade-in p-8 text-center rounded-lg border border-white/5 bg-white/[0.02] hover:border-primary hover:shadow-lg transition-all duration-300 cursor-default group" style="transition-delay:0.1s">
+                <div class="stat-card fade-in p-4 sm:p-8 text-center rounded-lg border border-white/5 bg-white/[0.02] hover:border-primary hover:shadow-lg transition-all duration-300 cursor-default group" style="transition-delay:0.1s">
                     <h3 class="font-heading text-4xl font-bold text-secondary mb-2 group-hover:scale-110 transition-transform duration-300">30+</h3>
                     <p class="text-white/50 text-sm">Tournaments Won</p>
                 </div>
-                <div class="stat-card fade-in p-8 text-center rounded-lg border border-white/5 bg-white/[0.02] hover:border-primary hover:shadow-lg transition-all duration-300 cursor-default group" style="transition-delay:0.2s">
+                <div class="stat-card fade-in p-4 sm:p-8 text-center rounded-lg border border-white/5 bg-white/[0.02] hover:border-primary hover:shadow-lg transition-all duration-300 cursor-default group" style="transition-delay:0.2s">
                     <h3 class="font-heading text-4xl font-bold text-secondary mb-2 group-hover:scale-110 transition-transform duration-300">10+</h3>
                     <p class="text-white/50 text-sm">Awards Won</p>
                 </div>
-                <div class="stat-card fade-in p-8 text-center rounded-lg border border-white/5 bg-white/[0.02] hover:border-primary hover:shadow-lg transition-all duration-300 cursor-default group" style="transition-delay:0.3s">
+                <div class="stat-card fade-in p-4 sm:p-8 text-center rounded-lg border border-white/5 bg-white/[0.02] hover:border-primary hover:shadow-lg transition-all duration-300 cursor-default group" style="transition-delay:0.3s">
                     <h3 class="font-heading text-4xl font-bold text-secondary mb-2 group-hover:scale-110 transition-transform duration-300">5+</h3>
                     <p class="text-white/50 text-sm">Years of Domination</p>
                 </div>
@@ -192,7 +192,7 @@
         <div class="max-w-7xl mx-auto px-6">
             <!-- Header -->
             <div class="text-center mb-16 fade-in">
-                <h2 class="font-heading font-bold text-4xl uppercase tracking-widest text-white mb-3">Tournaments</h2>
+                <h2 class="font-heading font-bold uppercase tracking-widest text-white mb-3" style="font-size: clamp(2rem, 5vw, 3rem);">Tournaments</h2>
                 <div class="w-16 h-0.5 bg-primary mx-auto rounded-full" style="box-shadow: 0 0 10px #9d4edd;"></div>
             </div>
 
@@ -277,7 +277,7 @@
     <section id="our-team" class="py-24 bg-bg-surface">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center mb-16 fade-in">
-                <h2 class="font-heading font-bold text-4xl uppercase tracking-widest text-white mb-3">Our Team</h2>
+                <h2 class="font-heading font-bold uppercase tracking-widest text-white mb-3" style="font-size: clamp(2rem, 5vw, 3rem);">Our Team</h2>
                 <div class="w-16 h-0.5 bg-primary mx-auto rounded-full" style="box-shadow: 0 0 10px #9d4edd;"></div>
             </div>
 
@@ -340,7 +340,7 @@
         <div class="max-w-7xl mx-auto px-6">
             <!-- Header -->
             <div class="text-center mb-16 fade-in">
-                <h2 class="font-heading font-bold text-4xl uppercase tracking-widest text-white mb-3">Our Shop</h2>
+                <h2 class="font-heading font-bold uppercase tracking-widest text-white mb-3" style="font-size: clamp(2rem, 5vw, 3rem);">Our Shop</h2>
                 <div class="w-16 h-0.5 bg-primary mx-auto rounded-full" style="box-shadow: 0 0 10px #9d4edd;"></div>
             </div>
 
@@ -405,7 +405,7 @@
         <div class="max-w-7xl mx-auto px-6">
             <!-- Header -->
             <div class="text-center mb-16 fade-in">
-                <h2 class="font-heading font-bold text-4xl uppercase tracking-widest text-white mb-3">Latest News</h2>
+                <h2 class="font-heading font-bold uppercase tracking-widest text-white mb-3" style="font-size: clamp(2rem, 5vw, 3rem);">Latest News</h2>
                 <div class="w-16 h-0.5 bg-primary mx-auto rounded-full" style="box-shadow: 0 0 10px #9d4edd;"></div>
             </div>
 
@@ -491,10 +491,10 @@
                 <!-- Newsletter + Social -->
                 <div>
                     <h4 class="font-heading text-sm font-bold uppercase tracking-widest mb-6">Newsletter Signup</h4>
-                    <form id="newsletter-form" class="flex mb-8">
+                    <form id="newsletter-form" class="flex flex-col sm:flex-row gap-0 sm:gap-0 mb-8">
                         <input type="email" id="newsletter-email" placeholder="Enter your email" required
-                               class="flex-1 px-4 py-3 bg-white/5 border border-white/10 rounded-l-md text-white text-sm outline-none focus:border-primary transition-colors placeholder-white/30">
-                        <button type="submit" class="btn-primary-style px-4 py-3 rounded-r-md">
+                               class="flex-1 px-4 py-3 bg-white/5 border border-white/10 rounded-md sm:rounded-l-md sm:rounded-r-none text-white text-sm outline-none focus:border-primary transition-colors placeholder-white/30">
+                        <button type="submit" class="btn-primary-style px-4 py-3 rounded-md sm:rounded-l-none sm:rounded-r-md">
                             <i class="fas fa-paper-plane"></i>
                         </button>
                     </form>
